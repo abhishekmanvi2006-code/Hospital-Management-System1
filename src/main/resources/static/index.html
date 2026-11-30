@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hospital Management System</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+  <header class="app-header">
+    <div class="container">
+      <h1 class="h3 mb-1">Patient Records</h1>
+      <p class="mb-0 header-sub">Admissions, assigned doctors and reports in one place.</p>
+    </div>
+  </header>
+
+  <main class="container py-4">
+    <div id="alertArea" aria-live="polite"></div>
+
+    <!-- Summary -->
+    <section class="mb-4" aria-label="Patients per doctor">
+      <div class="d-flex align-items-center justify-content-between mb-2">
+        <h2 class="h6 mb-0">Patients per doctor</h2>
+        <span class="text-muted small" id="totalCount"></span>
+      </div>
+      <div id="doctorSummary" class="d-flex flex-wrap gap-2"></div>
+    </section>
+
+    <!-- Reports / filters -->
+    <section class="panel mb-4" aria-label="Reports">
+      <div class="d-flex align-items-center justify-content-between mb-3">
+        <h2 class="h6 mb-0">Reports</h2>
+        <button class="btn btn-sm btn-outline-secondary" id="btnShowAll" type="button">Show all patients</button>
+      </div>
+      <div class="row g-3">
+        <div class="col-lg-5">
+          <form id="formDates" class="row g-2 align-items-end" novalidate>
+            <div class="col-sm-5">
+              <label class="form-label small" for="startDate">Admitted from</label>
+              <input type="date" class="form-control form-control-sm" id="startDate" required>
+            </div>
+            <div class="col-sm-5">
+              <label class="form-label small" for="endDate">Admitted to</label>
+              <input type="date" class="form-control form-control-sm" id="endDate" required>
+            </div>
+            <div class="col-sm-2 d-grid">
+              <button class="btn btn-sm btn-brand" type="submit">Go</button>
+            </div>
+          </form>
+        </div>
+        <div class="col-lg-4">
+          <form id="formAilment" class="row g-2 align-items-end" novalidate>
+            <div class="col-9">
+              <label class="form-label small" for="ailmentSearch">Ailment contains</label>
+              <input type="text" class="form-control form-control-sm" id="ailmentSearch" placeholder="e.g. fever" required>
+            </div>
+            <div class="col-3 d-grid">
+              <button class="btn btn-sm btn-brand" type="submit">Go</button>
+            </div>
+          </form>
+        </div>
+        <div class="col-lg-3">
+          <form id="formDoctor" class="row g-2 align-items-end" novalidate>
+            <div class="col-9">
+              <label class="form-label small" for="doctorSearch">Doctor</label>
+              <input type="text" class="form-control form-control-sm" id="doctorSearch" placeholder="Dr. Rao" required>
+            </div>
+            <div class="col-3 d-grid">
+              <button class="btn btn-sm btn-brand" type="submit">Go</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Table -->
+    <section class="panel" aria-label="Patients">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+        <div>
+          <h2 class="h6 mb-0" id="tableTitle">All patients</h2>
+          <span class="text-muted small" id="resultCount"></span>
+        </div>
+        <button class="btn btn-brand" id="btnAdd" type="button">Add patient</button>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <thead>
+            <tr>
+              <th>ID</th><th>Name</th><th>Age</th><th>Gender</th>
+              <th>Admitted</th><th>Ailment</th><th>Doctor</th><th class="text-end">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="patientBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Add / Edit modal -->
+  <div class="modal fade" id="patientModal" tabindex="-1" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <form class="modal-content" id="patientForm" novalidate>
+        <div class="modal-header">
+          <h2 class="modal-title h5" id="modalTitle">Add patient</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <input type="hidden" id="patientId">
+          <div id="formError" class="alert alert-danger d-none py-2" role="alert"></div>
+          <div class="mb-3">
+            <label class="form-label" for="patientName">Patient name</label>
+            <input type="text" class="form-control" id="patientName" maxlength="100" required>
+            <div class="invalid-feedback">Enter the patient's name.</div>
+          </div>
+          <div class="row g-3 mb-3">
+            <div class="col-6">
+              <label class="form-label" for="age">Age (0–120)</label>
+              <input type="number" class="form-control" id="age" min="0" max="120" required>
+              <div class="invalid-feedback">Age must be between 0 and 120.</div>
+            </div>
+            <div class="col-6">
+              <label class="form-label" for="gender">Gender</label>
+              <select class="form-select" id="gender" required>
+                <option value="">Select</option>
+                <option>Male</option>
+                <option>Female</option>
+                <option>Other</option>
+              </select>
+              <div class="invalid-feedback">Select a gender.</div>
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="admissionDate">Admission date</label>
+            <input type="date" class="form-control" id="admissionDate" required>
+            <div class="invalid-feedback">Choose the admission date.</div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="ailment">Ailment</label>
+            <input type="text" class="form-control" id="ailment" maxlength="255" required>
+            <div class="invalid-feedback">Describe the ailment.</div>
+          </div>
+          <div class="mb-1">
+            <label class="form-label" for="assignedDoctor">Assigned doctor</label>
+            <input type="text" class="form-control" id="assignedDoctor" maxlength="100" required>
+            <div class="invalid-feedback">Enter the assigned doctor.</div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-brand" id="btnSave">Save patient</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Delete confirmation -->
+  <div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title h5" id="deleteTitle">Delete patient?</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body" id="deleteText"></div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Keep</button>
+          <button type="button" class="btn btn-danger" id="btnConfirmDelete">Delete patient</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

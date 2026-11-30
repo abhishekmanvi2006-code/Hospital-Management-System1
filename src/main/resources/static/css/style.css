@@ -1,0 +1,60 @@
+:root {
+  --ink: #17262b;
+  --teal: #0e5a63;
+  --teal-dark: #0a444b;
+  --mint: #e4f0ee;
+  --paper: #f4f7f7;
+  --line: #d5e0df;
+}
+body {
+  font-family: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+}
+.app-header {
+  background: var(--teal);
+  color: #fff;
+  padding: 1.75rem 0;
+}
+.header-sub { color: #cfe5e3; }
+.panel {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 1.25rem;
+}
+.btn-brand {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #fff;
+}
+.btn-brand:hover, .btn-brand:focus {
+  background: var(--teal-dark);
+  border-color: var(--teal-dark);
+  color: #fff;
+}
+.btn:focus-visible, .form-control:focus, .form-select:focus {
+  box-shadow: 0 0 0 .25rem rgba(14, 90, 99, .3);
+  border-color: var(--teal);
+}
+.doctor-chip {
+  background: var(--mint);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: .35rem .75rem;
+  font-size: .9rem;
+  cursor: pointer;
+}
+.doctor-chip strong { color: var(--teal); margin-left: .35rem; }
+.doctor-chip:hover { border-color: var(--teal); }
+.table thead th {
+  font-weight: 600;
+  font-size: .85rem;
+  color: #4a5f64;
+  border-bottom: 2px solid var(--line);
+  white-space: nowrap;
+}
+.empty-state { color: #5c7075; padding: 2rem 1rem; text-align: center; }
+@media (max-width: 576px) {
+  .panel { padding: .9rem; }
+}
