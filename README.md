@@ -28,3 +28,17 @@ Sample body:
 {"patientName":"Asha Nair","age":34,"gender":"Female","admissionDate":"2026-11-25","ailment":"Viral fever","assignedDoctor":"Dr. Rao"}
 ```
 Errors return JSON: `{ "status": 400, "message": "...", "fieldErrors": { ... } }`.
+
+## Screenshots
+
+### Patient Dashboard
+![Dashboard](Dashboard.png)
+
+### Add Patient
+![Add Patient](Add Patient.png)
+
+### Edit Patient
+![Edit Patient](Edit Patient.png)
+
+### Database Output
+![Database](Database.png)
