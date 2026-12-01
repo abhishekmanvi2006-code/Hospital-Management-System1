@@ -1,11 +1,10 @@
-FROM eclipse-temurin:21-jdk
+FROM maven:3.9-eclipse-temurin-21
 
 WORKDIR /app
 
 COPY pom.xml .
 COPY src ./src
 
-RUN apt-get update && apt-get install -y maven
 RUN mvn -B -DskipTests package
 
 EXPOSE 8080
