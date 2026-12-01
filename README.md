@@ -32,13 +32,13 @@ Errors return JSON: `{ "status": 400, "message": "...", "fieldErrors": { ... } }
 ## Screenshots
 
 ### Patient Dashboard
-![Dashboard](Dashboard.png)
+![Dashboard](screenshots/Dashboard.png)
 
 ### Add Patient
-![Add Patient](Add Patient.png)
+![Add Patient](screenshots/Add Patient.png)
 
 ### Edit Patient
-![Edit Patient](Edit Patient.png)
+![Edit Patient](screenshots/Edit Patient.png)
 
 ### Database Output
-![Database](Database.png)
+![Database](screenshots/Database.png)
