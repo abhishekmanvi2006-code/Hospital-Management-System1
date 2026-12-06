@@ -17,6 +17,12 @@
           rel="stylesheet">
 
     <link href="css/style.css" rel="stylesheet">
+
+    <style>
+        .was-validated #gender:has(input:invalid) ~ .invalid-feedback {
+            display: block;
+        }
+    </style>
 </head>
 
 <body>
@@ -819,6 +825,7 @@
 
     // Stops invalid characters while typing
     patientNameInput.addEventListener('keypress', function (e) {
+        if (e.key === 'Enter' || e.ctrlKey || e.metaKey) return;
         if (!/^[A-Za-z]$/.test(e.key)) {
             e.preventDefault();
         }
