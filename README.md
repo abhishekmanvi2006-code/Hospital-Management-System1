@@ -2,6 +2,8 @@
 
 Spring Boot 3 + Spring Data JPA + MySQL, with a Bootstrap 5 + vanilla JS frontend served from `src/main/resources/static/`.
 
+Website link - https://hospital-management-system1-production.up.railway.app/
+
 ## Run in Eclipse
 1. Install JDK 17+ and MySQL 8 (make sure MySQL is running).
 2. Edit `src/main/resources/application.properties` -> set `spring.datasource.username` / `password` (database `hospital_db` is created automatically).
