@@ -35,7 +35,7 @@ Errors return JSON: `{ "status": 400, "message": "...", "fieldErrors": { ... } }
 ![Dashboard](screenshots/Dashboard.png)
 
 ### Add Patient
-![Add Patient](screenshots/Add%20Patient.png)
+![Add Patient](screenshots/AddPatient.png)
 
 ### Edit Patient
 ![Edit Patient](screenshots/Edit%20Patient.png)
